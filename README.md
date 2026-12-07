@@ -5,9 +5,11 @@ For more information, see [the ICLabel website tutorial](https://labeling.ucsd.e
 ## Installation
 The easiest way to get the ICLabel plugin is through the EEGLAB plugin manager. 
 
-If you plan to install the plugin through GitHub rather than the EEGLAB plugin manager, be aware that matconvnet is included as submodule. This means that it will no be included in the zip-file download. You will have to download [my fork (version) of matconvnet](https://github.com/lucapton/matconvnet) and extract that zip into the ICLabel folder. Alternatively, if you are cloning this repository through the command line, be sure to include the "--recusive" flag to clone submodules as well. Once you are in the desired directory, the correct command is:
+If you install the plugin from GitHub rather than through the EEGLAB plugin manager, clone it with its one remaining submodule, viewprops:
 
-git clone --recursive https://github.com/lucapton/ICLabel.git
+git clone --recursive https://github.com/sccn/ICLabel.git
+
+MatConvNet is no longer a submodule. Its code is in the folder `matconvnet` of this repository, so that it can be fixed here: the original project is not maintained. It is a copy of [sccn/matconvnet](https://github.com/sccn/matconvnet) at commit `fb3a644` (a fork of [vlfeat/matconvnet](https://github.com/vlfeat/matconvnet), under the BSD license in `matconvnet/COPYING`). Change MatConvNet in that folder, not in another repository.
 
 ## Usage
 ### Graphical Usage
