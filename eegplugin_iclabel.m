@@ -25,6 +25,13 @@ if nargin < 3
     error('eegplugin_iclabel requires 3 arguments');
 end
 
+% Add viewprops last so scripts can find pop_prop_extended while a
+% separately installed Viewprops plugin keeps priority.
+vp_path = fullfile(fileparts(mfilename('fullpath')), 'viewprops');
+if ~isdeployed && exist(fullfile(vp_path, 'pop_prop_extended.m'), 'file')
+    addpath(vp_path, '-end');
+end
+
 % add items to EEGLAB tools menu
 plotmenu = findobj(fig, 'tag', 'tools');
 
